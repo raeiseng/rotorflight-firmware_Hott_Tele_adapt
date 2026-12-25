@@ -1,4 +1,8 @@
 /*
+ * Modified 2026: Added Rotorflight headspeed RPM telemetry output for HoTT (unofficial build).
+ */
+
+/*
  * This file is part of Cleanflight and Betaflight.
  *
  * Cleanflight and Betaflight are free software. You can redistribute
@@ -76,6 +80,9 @@
 
 #include "flight/position.h"
 #include "flight/pid.h"
+
+#include "flight/governor.h"
+#include "flight/rpm_filter.h"
 
 #include "io/gps.h"
 
@@ -304,6 +311,20 @@ static inline void hottEAMUpdateAltitude(HOTT_EAM_MSG_t *hottEAMMessage)
     hottEAMMessage->altitude_H = hottEamAltitude >> 8;
 }
 
+static inline void hottEAMUpdateRPM(HOTT_EAM_MSG_t *hottEAMMessage)
+{
+    uint32_t headspeed = getHeadSpeed();
+    if (headspeed > 655350) {
+        headspeed = 655350;
+    }
+
+    // HoTT erwartet RPM in 10er-Schritten (z. B. 1850 RPM -> 185)
+    uint16_t hott_rpm = (uint16_t)(headspeed / 10);
+
+    hottEAMMessage->rpm_L = hott_rpm & 0xFF;
+    hottEAMMessage->rpm_H = (hott_rpm >> 8) & 0xFF;
+}
+
 #ifdef USE_VARIO
 static inline void hottEAMUpdateClimbrate(HOTT_EAM_MSG_t *hottEAMMessage)
 {
@@ -324,6 +345,7 @@ void hottPrepareEAMResponse(HOTT_EAM_MSG_t *hottEAMMessage)
     hottEAMUpdateCurrentMeter(hottEAMMessage);
     hottEAMUpdateBatteryDrawnCapacity(hottEAMMessage);
     hottEAMUpdateAltitude(hottEAMMessage);
+    hottEAMUpdateRPM(hottEAMMessage);
 #ifdef USE_VARIO
     hottEAMUpdateClimbrate(hottEAMMessage);
 #endif
