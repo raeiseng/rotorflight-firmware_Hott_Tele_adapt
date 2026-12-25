@@ -1,4 +1,8 @@
 /*
+ * Modified 2026: Added Rotorflight headspeed RPM telemetry output for HoTT (unofficial build).
+ */
+
+/*
  * This file is part of Cleanflight and Betaflight.
  *
  * Cleanflight and Betaflight are free software. You can redistribute
