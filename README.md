@@ -1,8 +1,11 @@
-# Rotorflight
+**Inoffizieller Build:** Dies ist eine angepasste Version basierend auf Rotorflight 4.6.0.
+**Änderung:** Erweiterte Graupner HoTT-Telemetrie zur Übertragung der Kopfdrehzahl (`src/main/telemetry/hott.c`).
+**Lizenz:** GPLv3 (Quellcode der Änderungen siehe Commit-Verlauf in diesem Fork).
+**Hinweis:** Nutzung auf eigene Gefahr. Kein offizieller Support durch das Rotorflight-Team.
 
-Inoffizieller Build basierend auf Rotorflight 4.6.0 mit HoTT-RPM
 Unofficial build based on Rotorflight 4.6.0 with to test the function with HoTT RPM Data
-
+> 
+# Rotorflight
 [![Website](https://img.shields.io/badge/Website-rotorflight.org-2ea44f)](https://www.rotorflight.org/)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Chat-5865F2?logo=discord&logoColor=white)](https://discord.gg/FyfMF4RwSA)
 [![License: GPLv3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
